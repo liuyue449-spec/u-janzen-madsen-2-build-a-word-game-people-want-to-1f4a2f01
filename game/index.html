@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MORPH — one letter at a time</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>MORPH</h1>
+      <p class="tag">one letter at a time</p>
+    </div>
+    <div class="hud">
+      <div class="stat"><span class="label">SCORE</span><span class="value" id="score">0</span></div>
+      <div class="stat"><span class="label">CHAIN</span><span class="value" id="chainCount">0</span></div>
+      <div class="stat"><span class="label">STREAK</span><span class="value" id="streak">0</span></div>
+      <div class="stat"><span class="label">BEST</span><span class="value" id="best">0</span></div>
+    </div>
+    <div id="timerBar" role="timer" aria-label="time left"><div id="timerFill"></div><span id="timerText">90s</span></div>
+  </header>
+
+  <main>
+    <section id="board" aria-label="game board">
+      <div id="currentWord" aria-label="current word"></div>
+      <p id="feedback" class="feedback feedback-info" role="status"></p>
+      <form id="guessForm">
+        <input id="guess" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="8" placeholder="type your morph" aria-label="your morph">
+        <button type="submit" id="morphBtn">MORPH →</button>
+      </form>
+      <div id="preview" class="preview-hint"></div>
+      <div class="row">
+        <button id="hintBtn" type="button">💡 Hint −15 (H)</button>
+        <button id="newBtn" type="button">↻ New game</button>
+      </div>
+      <div id="chain" aria-label="your word chain"></div>
+    </section>
+
+    <aside id="howto" aria-label="how to play">
+      <h2>How to play</h2>
+      <ol>
+        <li>Start from the word on the board.</li>
+        <li>Every move, change <b>exactly one letter</b>: swap one, add one, or drop one — to make a new real word.</li>
+        <li>No repeats: each word can appear once in your chain.</li>
+        <li>You have <b>90 seconds</b>. Longer words and rare letters (J, Q, X, Z) score more; morphs in a row pay 10% extra each.</li>
+      </ol>
+      <h2>The twist</h2>
+      <p>Most word games ask for <i>any</i> word. MORPH asks for the <i>next</i> word — one letter away from the last. Every guess is a small puzzle: which single letter turns this word into that one?</p>
+      <h2>Controls</h2>
+      <p>Type letters, <b>Enter</b> to morph, <b>H</b> for a hint (−15 points), click <b>New game</b> to restart.</p>
+    </aside>
+  </main>
+
+  <div id="overlay" hidden>
+    <div id="overlayCard">
+      <h2 id="overlayTitle">MORPH</h2>
+      <div id="overlayBody"></div>
+      <button id="overlayBtn" type="button">▶ Start playing</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
